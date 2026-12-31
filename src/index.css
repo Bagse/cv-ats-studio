@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: #0f172a;
+  background: #eef2f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+  background-clip: content-box;
+}
+
+/* ---------------------------------------------------------
+   Vista previa del CV: A4, una columna y texto seleccionable.
+   Las plantillas solo cambian tipografía, color y filetes.
+   --------------------------------------------------------- */
+
+.cv-page-shell {
+  zoom: 0.62;
+}
+
+@media (min-width: 1280px) {
+  .cv-page-shell {
+    zoom: 0.7;
+  }
+}
+
+@media (min-width: 1700px) {
+  .cv-page-shell {
+    zoom: 0.78;
+  }
+}
+
+.cv-page {
+  --cv-font: Arial, Helvetica, sans-serif;
+  --cv-pad-top: 14mm;
+  --cv-pad-side: 15mm;
+  --cv-pad-bottom: 12mm;
+  --cv-body-size: 10.2pt;
+  --cv-line: 1.4;
+  --cv-body-color: #111827;
+  --cv-dark: #0f172a;
+  --cv-subtle: #475569;
+  --cv-muted: #64748b;
+  --cv-rule: #94a3b8;
+  --cv-header-align: left;
+  --cv-header-border: 1.5px solid #111827;
+  --cv-name-size: 22pt;
+  --cv-name-weight: 700;
+  --cv-name-color: var(--cv-dark);
+  --cv-name-spacing: -0.02em;
+  --cv-name-transform: none;
+  --cv-name-line: 1.1;
+  --cv-headline-size: 11pt;
+  --cv-headline-weight: 600;
+  --cv-headline-style: normal;
+  --cv-headline-color: #334155;
+  --cv-contact-size: 9pt;
+  --cv-contact-color: #475569;
+  --cv-section-margin: 14px;
+  --cv-section-size: 9.5pt;
+  --cv-section-color: #1e293b;
+  --cv-section-border: 1px solid #cbd5e1;
+  --cv-section-transform: uppercase;
+  --cv-section-spacing: 0.08em;
+  --cv-section-pad: 3px;
+  --cv-section-gap: 6px;
+  --cv-item-gap: 9px;
+  --cv-role-size: 10.5pt;
+  --cv-role-color: var(--cv-dark);
+  --cv-company-size: 9.5pt;
+  --cv-dates-size: 8.8pt;
+  --cv-bullet-indent: 15px;
+
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: var(--cv-pad-top) var(--cv-pad-side) var(--cv-pad-bottom);
+  background: #ffffff;
+  color: var(--cv-body-color);
+  font-family: var(--cv-font);
+  font-size: var(--cv-body-size);
+  line-height: var(--cv-line);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+}
+
+.cv-header {
+  padding-bottom: 10px;
+  border-bottom: var(--cv-header-border);
+  text-align: var(--cv-header-align);
+}
+
+.cv-name {
+  margin: 0;
+  color: var(--cv-name-color);
+  font-size: var(--cv-name-size);
+  font-weight: var(--cv-name-weight);
+  line-height: var(--cv-name-line);
+  letter-spacing: var(--cv-name-spacing);
+  text-transform: var(--cv-name-transform);
+}
+
+.cv-headline {
+  margin: 5px 0 0;
+  color: var(--cv-headline-color);
+  font-size: var(--cv-headline-size);
+  font-style: var(--cv-headline-style);
+  font-weight: var(--cv-headline-weight);
+}
+
+.cv-contact {
+  margin: 7px 0 0;
+  color: var(--cv-contact-color);
+  font-size: var(--cv-contact-size);
+}
+
+.cv-section {
+  margin-top: var(--cv-section-margin);
+}
+
+.cv-section-title {
+  margin: 0 0 var(--cv-section-gap);
+  padding-bottom: var(--cv-section-pad);
+  border-bottom: var(--cv-section-border);
+  color: var(--cv-section-color);
+  font-size: var(--cv-section-size);
+  font-weight: 700;
+  letter-spacing: var(--cv-section-spacing);
+  text-transform: var(--cv-section-transform);
+}
+
+.cv-item {
+  margin-top: var(--cv-item-gap);
+}
+
+.cv-item:first-of-type {
+  margin-top: 0;
+}
+
+.cv-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cv-role {
+  margin: 0;
+  color: var(--cv-role-color);
+  font-size: var(--cv-role-size);
+  font-weight: 700;
+}
+
+.cv-company {
+  margin: 1px 0 0;
+  color: var(--cv-subtle);
+  font-size: var(--cv-company-size);
+}
+
+.cv-dates {
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--cv-muted);
+  font-size: var(--cv-dates-size);
+  white-space: nowrap;
+}
+
+.cv-bullets {
+  margin: 4px 0 0;
+  padding-left: var(--cv-bullet-indent);
+}
+
+.cv-bullets li {
+  margin: 0 0 2px;
+  padding-left: 1px;
+}
+
+.cv-paragraph {
+  margin: 0;
+}
+
+.cv-details {
+  margin-top: 3px;
+  color: var(--cv-subtle);
+}
+
+.cv-skill-list {
+  margin: 0;
+}
+
+.cv-inline-list {
+  display: grid;
+  gap: 2px;
+}
+
+.cv-inline {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+}
+
+.cv-strong {
+  color: var(--cv-dark);
+  font-weight: 600;
+}
+
+.cv-muted {
+  color: var(--cv-muted);
+}
+
+.cv-dates-inline {
+  margin-left: auto;
+  color: var(--cv-muted);
+  font-size: 8.8pt;
+}
+
+.cv-certification {
+  justify-content: flex-start;
+}
+
+/* Compacto: misma línea visual, más contenido por página. */
+.cv-page[data-template="compact"] {
+  --cv-pad-top: 11mm;
+  --cv-pad-side: 13mm;
+  --cv-pad-bottom: 10mm;
+  --cv-body-size: 9.2pt;
+  --cv-line: 1.32;
+  --cv-name-size: 19pt;
+  --cv-headline-size: 10pt;
+  --cv-contact-size: 8.2pt;
+  --cv-section-margin: 10px;
+  --cv-section-size: 8.8pt;
+  --cv-section-gap: 4px;
+  --cv-item-gap: 6px;
+  --cv-role-size: 9.8pt;
+  --cv-company-size: 8.9pt;
+  --cv-dates-size: 8.2pt;
+  --cv-bullet-indent: 14px;
+}
+
+/* Ejecutivo: serif, cabecera centrada y azul marino. */
+.cv-page[data-template="executive"] {
+  --cv-font: Georgia, "Times New Roman", serif;
+  --cv-header-align: center;
+  --cv-header-border: 1px solid #d6cfc0;
+  --cv-pad-top: 15mm;
+  --cv-pad-side: 18mm;
+  --cv-pad-bottom: 13mm;
+  --cv-name-size: 24pt;
+  --cv-name-color: #1e3a5f;
+  --cv-name-spacing: 0;
+  --cv-headline-size: 11.5pt;
+  --cv-headline-style: italic;
+  --cv-headline-color: #1e3a5f;
+  --cv-contact-size: 9pt;
+  --cv-body-size: 9.8pt;
+  --cv-line: 1.36;
+  --cv-body-color: #2e333d;
+  --cv-dark: #1a1f29;
+  --cv-subtle: #5f6570;
+  --cv-muted: #6b6f78;
+  --cv-section-margin: 16px;
+  --cv-section-size: 10.5pt;
+  --cv-section-color: #1e3a5f;
+  --cv-section-transform: none;
+  --cv-section-spacing: 0.02em;
+  --cv-section-border: 1px solid #b8ae99;
+  --cv-item-gap: 10px;
+  --cv-role-size: 10.8pt;
+  --cv-company-size: 9.8pt;
+  --cv-dates-size: 9pt;
+}
+
+/* Moderno: acentos en índigo y filetes de color. */
+.cv-page[data-template="modern"] {
+  --cv-header-border: 1.5px solid #8c85ed;
+  --cv-name-color: #4338c9;
+  --cv-headline-color: #3730a3;
+  --cv-section-color: #4338c9;
+  --cv-section-border: 1px solid #8c85ed;
+  --cv-role-color: #111827;
+}
+
+/* Minimal: mucho aire, nombre espaciado y sin filetes. */
+.cv-page[data-template="minimal"] {
+  --cv-pad-top: 18mm;
+  --cv-pad-side: 20mm;
+  --cv-pad-bottom: 16mm;
+  --cv-header-align: center;
+  --cv-header-border: none;
+  --cv-name-size: 19pt;
+  --cv-name-weight: 600;
+  --cv-name-color: #1f1f21;
+  --cv-name-spacing: 0.16em;
+  --cv-name-transform: uppercase;
+  --cv-headline-size: 10.5pt;
+  --cv-headline-weight: 400;
+  --cv-headline-color: #404042;
+  --cv-contact-size: 8.6pt;
+  --cv-section-margin: 18px;
+  --cv-section-size: 8.6pt;
+  --cv-section-color: #4b4b4e;
+  --cv-section-border: none;
+  --cv-section-pad: 0;
+  --cv-section-gap: 4px;
+  --cv-body-size: 9.4pt;
+  --cv-line: 1.42;
+  --cv-body-color: #333336;
+  --cv-dark: #1f1f21;
+  --cv-subtle: #404042;
+  --cv-muted: #6b6b6e;
+  --cv-item-gap: 9px;
+  --cv-role-size: 10.2pt;
+  --cv-company-size: 9.4pt;
+  --cv-dates-size: 8.6pt;
+}
+
+@media print {
+  body {
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  .cv-page-shell {
+    zoom: 1;
+  }
+
+  .cv-page {
+    margin: 0;
+    box-shadow: none;
+  }
+}
